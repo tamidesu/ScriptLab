@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile config/settings.py)",
+      "Bash(python -m py_compile config/urls.py)",
+      "Bash(python -m py_compile core/models.py)",
+      "Bash(python -m py_compile core/views.py)",
+      "Bash(python -m py_compile core/serializers.py)",
+      "Bash(python -m py_compile manage.py)",
+      "Bash(python -m py_compile config/settings.py config/urls.py core/models.py core/serializers.py core/views.py core/permissions.py screenplay/models.py screenplay/serializers.py screenplay/views.py screenplay/urls.py ai/models.py ai/groq_client.py ai/parser.py ai/rag_engine.py ai/context_assembler.py ai/domain_assistant.py ai/smart_features.py ai/signals.py ai/serializers.py ai/views.py ai/urls.py)",
+      "Bash(python -c \":*)",
+      "Bash(SECRET_KEY=test DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py check --deploy)",
+      "Bash(SECRET_KEY=test DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py check)",
+      "Bash(SECRET_KEY=test-key-123 DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py check)",
+      "Bash(SECRET_KEY=test-key-123 DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py showmigrations)",
+      "Bash(SECRET_KEY=test-key-123 DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py makemigrations --check)",
+      "Bash(SECRET_KEY=test-key-123 DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py show_urls)",
+      "Bash(python manage.py shell -c \":*)",
+      "Bash(SECRET_KEY=test-key-123 DB_NAME=sl DB_USER=sl DB_PASSWORD=sl DB_HOST=localhost DB_PORT=5432 GROQ_API_KEY=test CORS_ALLOWED_ORIGINS=http://localhost:3000 python manage.py shell -c \":*)",
+      "Bash(for app:*)",
+      "Bash(do)",
+      "Bash(echo \"=== $app migrations ===\")",
+      "Read(//c/Users/bubuk/OneDrive/Рабочий стол/ai_150_projects/ScriptLab/backend/scriptlab/$app/**)",
+      "Bash(done)",
+      "Bash(python manage.py makemigrations core screenplay ai)",
+      "Bash(python -m py_compile ai/domain_assistant.py ai/smart_features.py)",
+      "Bash(\"/c/Users/bubuk/OneDrive/Рабочий стол/ai_150_projects/ScriptLab/backend/.env.example\":*)"
+    ]
+  }
+}

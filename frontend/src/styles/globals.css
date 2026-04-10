@@ -1,0 +1,434 @@
+/* ==========================================================
+   ScriptLab — Global Design System
+   Visual Metaphor: "Architect's studio at night"
+   5-Brand-Color System: Sombre Night · Ensign Blue ·
+   Beauty Queen · Delicacy White · Castle Mist
+   ========================================================== */
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ── 1. Custom Fonts ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap');
+
+/* ── 2. Brand Tokens ───────────────────────────────────────── */
+:root {
+  /* ── Core 5 Brand Colors ── */
+  --color-bg:             #1A1F32; /* Sombre Night  — deep canvas */
+  --color-surface:        #2A3452; /* Ensign Blue darken — card surfaces */
+  --color-surface-alt:    #3E4E71; /* Ensign Blue — raised panels */
+  --color-primary:        #EAE1E5; /* Delicacy White — CTAs, active labels */
+  --color-secondary:      #BDB0B7; /* Castle Mist — borders, hover, subtitles */
+  --color-accent:         #C15986; /* Beauty Queen — AI features, highlights */
+
+  /* ── Derived Tokens with Opacity ── */
+  --color-primary-10:     rgba(234,225,229,0.10);
+  --color-primary-20:     rgba(234,225,229,0.20);
+  --color-primary-05:     rgba(234,225,229,0.05);
+  --color-accent-10:      rgba(193,89,134,0.10);
+  --color-accent-20:      rgba(193,89,134,0.20);
+  --color-accent-30:      rgba(193,89,134,0.30);
+  --color-surface-border: rgba(62,78,113,0.6);
+  --color-surface-raised: #344064;
+  --color-bg-deep:        #131825;
+
+  /* ── Semantic Status Colors ── */
+  --color-neutral:        #6B7A99;
+  --color-warning:        #D4883A;
+  --color-success:        #3D9E72;
+  --color-danger:         #C0435A;
+  --color-info:           #4E7EC9;
+
+  /* ── Text Hierarchy ── */
+  --text-on-primary:      #1A1F32; /* dark on white CTA */
+  --text-on-accent:       #EAE1E5; /* white on pink AI elements */
+  --text-primary:         #EAE1E5; /* main content text */
+  --text-secondary:       #BDB0B7; /* muted labels */
+  --text-muted:           #6B7A99; /* placeholders */
+  --text-inverse:         #1A1F32;
+
+  /* ── Spacing & Shape ── */
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    16px;
+  --radius-2xl:   24px;
+  --radius-full:  9999px;
+
+  /* ── Transitions ── */
+  --transition-fast:   0.15s ease-out;
+  --transition-base:   0.2s ease-out;
+  --transition-slow:   0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── 3. Base Reset & Typography ────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Text selection — primary brand color */
+::selection {
+  background-color: var(--color-accent-30);
+  color: var(--text-primary);
+}
+
+/* ── 4. Scrollbar Styling ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-alt);
+}
+
+/* ── 5. Animated Background Lines (Storyline threads) ─────── */
+.bg-animated-lines {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-animated-lines svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.035;
+}
+
+.bg-line {
+  stroke: var(--color-secondary);
+  stroke-width: 1;
+  fill: none;
+  stroke-dasharray: 120 80;
+  animation: flowLine var(--duration, 14s) linear var(--delay, 0s) infinite;
+}
+
+.bg-line-accent {
+  stroke: var(--color-accent);
+  stroke-width: 0.8;
+  fill: none;
+  stroke-dasharray: 60 160;
+  animation: flowLine var(--duration, 18s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes flowLine {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -600; }
+}
+
+/* ── 6. Glass Morphism Utility ───────────────────────────────── */
+.glass {
+  background: rgba(42, 52, 82, 0.6);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid var(--color-surface-border);
+  box-shadow: 0 4px 24px rgba(26,31,50,0.4), 0 1px 0 rgba(234,225,229,0.04) inset;
+}
+
+.glass-light {
+  background: rgba(62, 78, 113, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(189,176,183,0.12);
+}
+
+.glass-dark {
+  background: rgba(19, 24, 37, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(62,78,113,0.4);
+}
+
+/* ── 7. Skeleton Shimmer ────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-raised) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── 8. AI Prose Typography (.prose-ai) ─────────────────────── */
+.prose-ai {
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.prose-ai p     { margin-bottom: 0.75em; }
+.prose-ai strong { color: var(--color-primary); font-weight: 600; }
+.prose-ai em    { color: var(--color-accent); font-style: italic; }
+.prose-ai code {
+  background: var(--color-accent-10);
+  border: 1px solid var(--color-accent-20);
+  color: var(--color-accent);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.875em;
+}
+.prose-ai pre {
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.prose-ai h1, .prose-ai h2, .prose-ai h3 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1em 0 0.5em;
+}
+.prose-ai ul, .prose-ai ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.prose-ai li { margin-bottom: 0.25em; }
+.prose-ai blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding: 0.5em 1em;
+  background: var(--color-accent-10);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 0.75em 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.prose-ai hr {
+  border: none;
+  border-top: 1px solid var(--color-surface-border);
+  margin: 1em 0;
+}
+.prose-ai a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-30);
+}
+.prose-ai a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* ── 9. Script/Screenplay Editor Font ───────────────────────── */
+.font-script,
+.screenplay-content {
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 12pt !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0;
+}
+
+/* ── 10. Focus Styles (Accessibility) ───────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── 11. Form Input Base ────────────────────────────────────── */
+input, textarea, select {
+  font-family: 'Inter', sans-serif;
+  background: var(--color-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-10);
+}
+
+/* ── 12. Card Base ──────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-xl);
+  transition: box-shadow var(--transition-base), transform var(--transition-fast);
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(26,31,50,0.6);
+}
+
+/* ── 13. 3D Card Perspective (Character Cards) ──────────────── */
+.perspective-card {
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+.perspective-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* ── 14. Status Badge Colors ────────────────────────────────── */
+.badge-neutral  { background: rgba(107,122,153,0.2); color: #8B9AB8; border: 1px solid rgba(107,122,153,0.3); }
+.badge-warning  { background: rgba(212,136,58,0.15); color: #E09A4A; border: 1px solid rgba(212,136,58,0.3); }
+.badge-success  { background: rgba(61,158,114,0.15); color: #4DB88A; border: 1px solid rgba(61,158,114,0.3); }
+.badge-danger   { background: rgba(192,67,90,0.15);  color: #D85A70; border: 1px solid rgba(192,67,90,0.3); }
+.badge-info     { background: rgba(78,126,201,0.15); color: #6A9FD4; border: 1px solid rgba(78,126,201,0.3); }
+.badge-accent   { background: var(--color-accent-10); color: var(--color-accent); border: 1px solid var(--color-accent-20); }
+.badge-primary  { background: var(--color-primary-10); color: var(--text-primary); border: 1px solid var(--color-primary-20); }
+
+/* ── 15. Gradient Utilities ─────────────────────────────────── */
+.gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent), #9B4170);
+}
+.gradient-surface {
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+}
+.gradient-text-accent {
+  background: linear-gradient(135deg, var(--color-accent), #E891B5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── 16. Glow Effects ──────────────────────────────────────── */
+.glow-accent {
+  box-shadow: 0 0 20px var(--color-accent-20), 0 0 40px var(--color-accent-10);
+}
+.glow-primary {
+  box-shadow: 0 0 15px var(--color-primary-10);
+}
+
+/* ── 17. Scrollable Panels ──────────────────────────────────── */
+.scroll-panel {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-border) transparent;
+}
+
+/* ── 18. Locked Scene Indicator ─────────────────────────────── */
+.scene-locked {
+  border-color: var(--color-warning) !important;
+  background: rgba(212,136,58,0.05) !important;
+}
+.scene-locked-other {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
+
+/* ── 19. Divider ──────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-surface-border), transparent);
+  margin: 1rem 0;
+}
+
+/* ── 20. Reduced Motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bg-animated-lines { display: none; }
+  .perspective-card-inner { transform: none !important; }
+}
+
+/* ── 21. Utility Classes ─────────────────────────────────────── */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── 22. Floating toolbar (appears on text selection) ────────── */
+.floating-toolbar {
+  position: fixed;
+  z-index: 9000;
+  transform: translateX(-50%);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+/* ── 23. Page Layout Utilities ──────────────────────────────── */
+.page-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.content-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── 24. AI Chat Bubble ─────────────────────────────────────── */
+.chat-bubble-user {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-xl);
+}
+.chat-bubble-ai {
+  background: linear-gradient(135deg, rgba(193,89,134,0.08), rgba(62,78,113,0.4));
+  border: 1px solid var(--color-accent-20);
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-sm);
+}
+
+/* ── 25. Health Score Ring Colors ──────────────────────────── */
+.health-excellent { color: var(--color-success); }
+.health-good      { color: #6AB868; }
+.health-fair      { color: var(--color-warning); }
+.health-poor      { color: var(--color-danger); }
